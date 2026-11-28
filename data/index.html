@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3f51b5">
+<title>مصانعة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصانعة">
+<style>
+:root{--bg:#f2f4fa;--card:#fff;--tx:#1b1f3b;--mu:#6b7194;--pr:#3f51b5;--pr2:#7c4dff;--ok:#12a150;--er:#e5484d;--bd:#e4e7f2;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#1a1e33;--tx:#eceefb;--mu:#9aa1c7;--bd:#2a3050;--pr:#7c8cff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+.back{background:#ffffff30;border:0;color:#fff;border-radius:12px;padding:6px 12px;margin-bottom:8px;font:inherit}
+main{padding:14px;margin-top:-18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #0000000a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.st b{display:block;font-size:19px}.st span{color:var(--mu);font-size:12px}
+.red{color:var(--er)}.grn{color:var(--ok)}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.item{cursor:pointer}.item small{color:var(--mu)}
+.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+button,.btn{font:inherit;border:0;border-radius:14px;padding:11px 16px;background:var(--pr);color:#fff;cursor:pointer}
+.btn2{background:transparent;color:var(--pr);border:1px solid var(--pr)}.dng{background:var(--er)}
+.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 10px}
+label{font-size:13px;color:var(--mu)}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:10px 0;font-size:12px}
+nav button.on{color:var(--pr);font-weight:700}nav i{display:block;font-style:normal;font-size:22px}
+#sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:9}
+#sheet.on{display:flex}
+#sheet>div{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 8px 20px #3f51b566}
+#upd{position:fixed;inset-inline:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--pr);border-radius:16px;padding:12px;display:none;z-index:98;box-shadow:0 8px 24px #0004}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600;font-size:12px}td:first-child,th:first-child{text-align:start}tfoot td{font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.tl{border-radius:20px;padding:18px 8px;color:#fff;text-align:center;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #0003}.tl i{display:block;font-style:normal;font-size:34px;margin-bottom:4px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs .on{background:var(--pr);color:#fff}
+.pick{max-height:170px;overflow:auto;border:1px solid var(--bd);border-radius:12px}.pick div{padding:9px 12px;border-bottom:1px solid var(--bd);font-size:14px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--mu)}
+.pv{background:var(--bg);border-radius:12px;padding:10px;margin-bottom:10px;text-align:center}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="mn"></main>
+<nav id="nv"></nav>
+<div id="upd" class="row"><span>🔄 يتوفر إصدار جديد</span><button class="sm" id="updb">تحديث الآن</button></div>
+<div id="sheet"></div><div id="toast"></div>
+<input type="file" id="fi" accept=".csv,text/csv" multiple hidden>
+<script src="data/elec.js"></script>
+<script src="data/customers.js"></script>
+<script src="data/works.js"></script>
+<script src="data/payments.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const FILES={customers:'customers.csv',works:'works.csv',payments:'payments.csv',catalog:'elec.csv'};
+const H={customers:'id,name,address,phone,price,notes',works:'id,customerId,catalogId,name,unit,weight,lump,mtrBonus,wghtBonus,qty,notes',payments:'id,customerId,amount,date,type,chequeDate,status,notes',catalog:'id,category,description,unit,weight,lump,mtrBonus,wghtBonus'};
+const D={customers:[],works:[],payments:[],catalog:[]};
+let V={p:'home',cid:null,tab:'w'};
+const n1=x=>(+x||0).toLocaleString('en',{maximumFractionDigits:1});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+
+/* ---------- CSV ---------- */
+function parse(t){t=t.replace(/^\uFEFF/,'');const r=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';r.push(row);row=[]}
+  else f+=c}
+ if(f||row.length){row.push(f);r.push(row)}
+ const h=(r.shift()||[]).map(x=>x.trim());
+ return r.filter(x=>x.length>1||x[0]).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])))}
+function ser(k){const h=H[k].split(','),e=v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return '\uFEFF'+[h.join(',')].concat(D[k].map(o=>h.map(c=>e(o[c])).join(','))).join('\r\n')}
+function save(k){try{localStorage.setItem('ew_'+k,ser(k))}catch(e){toast('تعذّر الحفظ في المتصفح')}}
+async function boot(){
+ for(const k in FILES){let t=null;
+  try{t=localStorage.getItem('ew_'+k)}catch(e){}
+  if(t==null&&window.CSV&&CSV[k]!=null){t=CSV[k];try{localStorage.setItem('ew_'+k,t)}catch(e){}}
+  if(t==null){try{const r=await fetch('data/'+FILES[k]);if(r.ok){t=await r.text();try{localStorage.setItem('ew_'+k,t)}catch(e){}}}catch(e){}}
+  if(t)D[k]=parse(t)}
+ render()}
+
+/* ---------- الحسابات (نفس معادلات تطبيق App Inventor) ---------- */
+function calc(w,price){const q=+w.qty||0,wt=+w.weight||0,l=+w.lump||0,m=+w.mtrBonus||0,g=+w.wghtBonus||0;let p=0,c=0;
+ if(w.unit=='مقطوع'){c=q*l;p=price?c/price:0}
+ else{p=w.unit=='متر'?(q-l)*g/(m||1)+wt:q*wt/(l||1);c=p*price}
+ return{p,c}}
+function stats(cid){const cu=D.customers.find(x=>x.id==cid),pr=+cu?.price||0;let p=0,c=0,py=0;
+ D.works.filter(w=>w.customerId==cid).forEach(w=>{const r=calc(w,pr);p+=r.p;c+=r.c});
+ D.payments.filter(x=>x.customerId==cid&&x.status!='مرتجع').forEach(x=>py+=+x.amount||0);
+ return{p,c,py,b:c-py,pr}}
+const nid=k=>Math.max(0,...D[k].map(x=>+x.id||0))+1;
+
+/* ---------- العرض ---------- */
+function render(){const cu=D.customers.find(x=>x.id==V.cid);let h='',m='';
+ $('#nv').innerHTML=[['home','🏠','الرئيسية'],['list','👥','الزبائن'],['works','🛠','الأعمال'],['pays','💰','الدفعات'],['rep','📊','التقارير']].map(([p,i,t])=>`<button class="${V.p==p||(V.p=='cust'&&p=='list')?'on':''}" onclick="go('${p}')"><i>${i}</i>${t}</button>`).join('');
+ if(V.p=='home'){let T={c:0,py:0};D.customers.forEach(x=>{const s=stats(x.id);T.c+=s.c;T.py+=s.py});
+  h=`<h1>مصانعة في أعمال الكهرباء</h1><p>حسب الكيل الموحد في فلسطين</p>`;
+  m=`<div class="grid"><div class="st"><span>عدد الزبائن</span><b>${D.customers.length}</b></div><div class="st"><span>بنود الأعمال</span><b>${D.works.length}</b></div>
+  <div class="st"><span>إجمالي التكلفة</span><b>${n1(T.c)}</b></div><div class="st"><span>إجمالي الدفعات</span><b class="grn">${n1(T.py)}</b></div></div>
+  <div class="card" style="margin-top:12px"><span style="color:var(--mu)">إجمالي المستحقات</span><b class="red" style="font-size:26px;display:block">${n1(T.c-T.py)}</b></div>
+  ${D.catalog.length?'':`<div class="card">⚠️ لم يُحمَّل ملف بنود الأعمال (elec.csv).<br><br><button onclick="imp()">اختيار elec.csv</button></div>`}
+  <div class="tiles"><div class="tl" style="background:linear-gradient(135deg,#6a6fc0,#4b4f9c)" onclick="go('works')"><i>🛠</i>أعمال</div><div class="tl" style="background:linear-gradient(135deg,#3a3d4a,#1f2129)" onclick="go('list')"><i>👥</i>زبائن</div><div class="tl" style="background:linear-gradient(135deg,#d6404f,#a02a38)" onclick="go('rep')"><i>📊</i>تقارير</div><div class="tl" style="background:linear-gradient(135deg,#a64fc0,#7b2f94)" onclick="go('pays')"><i>💰</i>دفعات</div></div>
+  <button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
+ if(V.p=='list'){h=`<h1>الزبائن</h1><p>${D.customers.length} زبون</p>`;
+  m=`<input id="q" placeholder="🔍 بحث بالاسم أو الهاتف" oninput="lst()"><div id="ls"></div><button class="fab" onclick="fc()">+</button>`}
+ if(V.p=='cust'&&cu){const s=stats(cu.id);
+  h=`<button class="back" onclick="go('list')">‹ رجوع</button><h1>${esc(cu.name)}</h1><p>${esc(cu.phone)} ${cu.address?'· '+esc(cu.address):''}</p>`;
+  m=`<div class="grid"><div class="st"><span>التكلفة</span><b>${n1(s.c)}</b></div><div class="st"><span>مجموع النقاط</span><b>${n1(s.p)}</b></div>
+  <div class="st"><span>الدفعات</span><b class="grn">${n1(s.py)}</b></div><div class="st"><span>المستحقات</span><b class="red">${n1(s.b)}</b></div></div>
+  <div class="row" style="margin:12px 0;gap:8px"><button class="btn2 sm" onclick="fc(${cu.id})">✏️ تعديل</button><button class="btn2 sm" onclick="share(${cu.id})">📤 كشف حساب</button><button class="dng sm" onclick="del('customers',${cu.id})">🗑</button></div>
+  <div class="tabs"><button class="${V.tab=='w'?'on':''}" onclick="V.tab='w';render()">الأعمال</button><button class="${V.tab=='p'?'on':''}" onclick="V.tab='p';render()">الدفعات</button></div>
+  ${V.tab=='w'?D.works.filter(w=>w.customerId==cu.id).map(w=>{const r=calc(w,s.pr);return`<div class="card item" onclick="fw(${w.id})"><b>${esc(w.name)}</b><div class="row"><small>${n1(w.qty)} ${esc(w.unit)} · ${n1(r.p)} نقطة</small><b>${n1(r.c)}</b></div></div>`}).join('')||'<p class="card">لا أعمال بعد</p>':
+  D.payments.filter(x=>x.customerId==cu.id).map(x=>`<div class="card item" onclick="fp(${x.id})"><div class="row"><b>${n1(x.amount)}</b><span class="tag">${esc(x.type)}${x.status?' · '+esc(x.status):''}</span></div><small>${esc(x.date)} ${x.chequeDate?'· استحقاق '+esc(x.chequeDate):''} ${esc(x.notes)}</small></div>`).join('')||'<p class="card">لا دفعات بعد</p>'}
+  <button class="fab" onclick="${V.tab=='w'?'fw()':'fp()'}">+</button>`}
+if(V.p=='works'||V.p=='pays'){const W_=V.p=='works',c2=D.customers.find(x=>x.id==V.cid);
+  h=`<h1>${W_?'الأعمال':'الدفعات'}</h1><p>${W_?'أعمال الكهرباء المنجزة لكل زبون':'دفعات الزبائن نقداً أو شيكات'}</p>`;
+  m=`<div class="card">${pickC()}</div>`+(c2?cpage(c2,W_):'<p class="card">اختر زبوناً من القائمة أعلاه</p>')}
+ if(V.p=='rep'){let T={p:0,c:0,py:0};
+  const rows=D.customers.map(c=>{const t=stats(c.id);T.p+=t.p;T.c+=t.c;T.py+=t.py;return`<tr onclick="go('cust',${c.id})"><td>${esc(c.name)}</td><td>${n1(t.p)}</td><td>${n1(t.c)}</td><td>${n1(t.py)}</td><td class="${t.b>0?'red':'grn'}">${n1(t.b)}</td></tr>`}).join('');
+  h=`<h1>التقارير</h1><p>كشف حسابات جميع الزبائن</p>`;
+  m=`<div class="card" style="overflow:auto"><table><thead><tr><th>الزبون</th><th>النقاط</th><th>التكلفة</th><th>الدفعات</th><th>المستحق</th></tr></thead><tbody>${rows||'<tr><td colspan=5>لا يوجد زبائن</td></tr>'}</tbody>
+  <tfoot><tr><td>المجموع</td><td>${n1(T.p)}</td><td>${n1(T.c)}</td><td>${n1(T.py)}</td><td class="red">${n1(T.c-T.py)}</td></tr></tfoot></table></div>
+  <button style="width:100%;margin-bottom:10px" onclick="shareRep()">📤 مشاركة التقرير</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
+ if(V.p=='data'){h=`<h1>البيانات</h1><p>ملفات CSV منفصلة عن التطبيق</p>`;
+  m=`<div class="card">إصدار التطبيق: 1.4.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
+  <div class="card">البيانات تُحفظ في ذاكرة المتصفح بصيغة CSV، ويمكنك تصديرها أو استيرادها في أي وقت.</div>
+  <button style="width:100%;margin-bottom:10px" onclick="exp()">⬇️ تصدير الملفات (customers / works / payments)</button>
+  <button class="btn2" style="width:100%;margin-bottom:10px" onclick="imp()">⬆️ استيراد ملفات CSV</button>
+  <div class="card">بنود الأعمال: ${D.catalog.length} بند · الزبائن: ${D.customers.length} · الأعمال: ${D.works.length} · الدفعات: ${D.payments.length}</div>`}
+ $('#hd').innerHTML=h;$('#mn').innerHTML=m;if(V.p=='data'&&typeof offSt=='function')offSt();if(V.p=='list')lst()}
+const pickC=()=>`<select style="margin:0" onchange="V.cid=+this.value||null;render()"><option value="">— اختر الزبون —</option>${D.customers.map(c=>`<option value="${c.id}" ${c.id==V.cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+function cpage(cu,isW){const t=stats(cu.id);
+ const g=isW?`<div class="st"><span>مجموع النقاط</span><b>${n1(t.p)}</b></div><div class="st"><span>التكلفة</span><b>${n1(t.c)}</b></div>`:`<div class="st"><span>مجموع الدفعات</span><b class="grn">${n1(t.py)}</b></div><div class="st"><span>المستحقات</span><b class="red">${n1(t.b)}</b></div>`;
+ const l=isW?D.works.filter(w=>w.customerId==cu.id).map(w=>{const r=calc(w,t.pr);return`<div class="card item" onclick="fw(${w.id})"><b>${esc(w.name)}</b><div class="row"><small>${n1(w.qty)} ${esc(w.unit)} · ${n1(r.p)} نقطة</small><b>${n1(r.c)}</b></div></div>`}).join('')||'<p class="card">لا أعمال بعد</p>'
+ :D.payments.filter(x=>x.customerId==cu.id).map(x=>`<div class="card item" onclick="fp(${x.id})"><div class="row"><b>${n1(x.amount)}</b><span class="tag">${esc(x.type)}${x.status?' · '+esc(x.status):''}</span></div><small>${esc(x.date)} ${x.chequeDate?'· استحقاق '+esc(x.chequeDate):''} ${esc(x.notes)}</small></div>`).join('')||'<p class="card">لا دفعات بعد</p>';
+ return`<div class="grid" style="margin-bottom:12px">${g}</div>${l}<button class="fab" onclick="${isW?'fw()':'fp()'}">+</button>`}
+function shareRep(){let T={c:0,py:0};const t='تقرير حسابات الزبائن\n'+D.customers.map(c=>{const s=stats(c.id);T.c+=s.c;T.py+=s.py;return`${c.name}: تكلفة ${n1(s.c)} | دفعات ${n1(s.py)} | مستحق ${n1(s.b)}`}).join('\n')+`\n\nالمجموع: تكلفة ${n1(T.c)} | دفعات ${n1(T.py)} | مستحق ${n1(T.c-T.py)}`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t))}
+function go(p,id){V.p=p;if(id)V.cid=id;scrollTo(0,0);render()}
+function lst(){const q=($('#q')?.value||'').trim();
+ $('#ls').innerHTML=D.customers.filter(c=>!q||(c.name+c.phone).includes(q)).map(c=>{const s=stats(c.id);
+  return`<div class="card item row" onclick="go('cust',${c.id})"><div class="row"><div class="av">${esc(c.name[0]||'?')}</div><div><b>${esc(c.name)}</b><br><small>${esc(c.phone)}</small></div></div><b class="${s.b>0?'red':'grn'}">${n1(s.b)}</b></div>`}).join('')||'<p class="card">لا يوجد زبائن. اضغط + للإضافة.</p>'}
+
+/* ---------- النماذج ---------- */
+const sh=h=>{$('#sheet').innerHTML=`<div>${h}</div>`;$('#sheet').classList.add('on')};
+const cl=()=>$('#sheet').classList.remove('on');
+$('#sheet').onclick=e=>{if(e.target.id=='sheet')cl()};
+const f=id=>$('#'+id).value;
+function fc(id){const c=D.customers.find(x=>x.id==id)||{};
+ sh(`<h3>${id?'تعديل زبون':'زبون جديد'}</h3><label>الاسم</label><input id="a1" value="${esc(c.name)}"><label>العنوان</label><input id="a2" value="${esc(c.address)}"><label>الهاتف</label><input id="a3" type="tel" value="${esc(c.phone)}"><label>سعر النقطة</label><input id="a4" type="number" inputmode="decimal" value="${esc(c.price)}"><label>ملاحظات</label><textarea id="a5">${esc(c.notes)}</textarea>
+ <div class="row"><button class="btn2" onclick="cl()">إلغاء</button><button onclick="sc(${id||0})">حفظ</button></div>`)}
+function sc(id){if(!f('a1').trim())return toast('أدخل اسم الزبون');
+ const o={id:id||nid('customers'),name:f('a1').trim(),address:f('a2'),phone:f('a3'),price:f('a4'),notes:f('a5')};
+ id?Object.assign(D.customers.find(x=>x.id==id),o):D.customers.push(o);save('customers');cl();toast('تم الحفظ ✔');render()}
+let W={};
+function fw(id){const w=D.works.find(x=>x.id==id);W=w?{...w}:{unit:'وحدة',weight:1,lump:1,qty:1,catalogId:''};
+ const cats=[...new Set(D.catalog.map(x=>x.category))];
+ sh(`<h3>${id?'تعديل عمل':'إضافة عمل'}</h3>
+ <label>التصنيف</label><select id="b0" onchange="pk()"><option value="">جميع الأعمال</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+ <input id="b9" placeholder="🔍 بحث في البنود" oninput="pk()"><div class="pick" id="pk"></div><br>
+ <label>اسم العمل</label><input id="b1" value="${esc(W.name)}" oninput="pv()">
+ <div class="grid"><div><label>الكيلة</label><select id="b2" onchange="pv()">${['وحدة','مقطوع','متر'].map(u=>`<option ${u==W.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+ <div><label>الكمية المنجزة</label><input id="b3" type="number" inputmode="decimal" value="${esc(W.qty)}" oninput="pv()"></div>
+ <div><label>الوزن</label><input id="b4" type="number" inputmode="decimal" value="${esc(W.weight)}" oninput="pv()"></div>
+ <div><label>المتفق عليه / المقطوع</label><input id="b5" type="number" inputmode="decimal" value="${esc(W.lump)}" oninput="pv()"></div>
+ <div><label>قيمة المتر الإضافي</label><input id="b6" type="number" inputmode="decimal" value="${esc(W.mtrBonus)}" oninput="pv()"></div>
+ <div><label>وزن الإضافي</label><input id="b7" type="number" inputmode="decimal" value="${esc(W.wghtBonus)}" oninput="pv()"></div></div>
+ <label>ملاحظات</label><input id="b8" value="${esc(W.notes)}"><div class="pv" id="pvw"></div>
+ <div class="row"><button class="btn2" onclick="cl()">إلغاء</button>${id?`<button class="dng" onclick="del('works',${id})">حذف</button>`:''}<button onclick="sw(${id||0})">حفظ</button></div>`);pk();pv()}
+function pk(){const c=f('b0'),q=f('b9').trim();
+ $('#pk').innerHTML=D.catalog.filter(x=>(!c||x.category==c)&&(!q||x.description.includes(q))).slice(0,60).map(x=>`<div onclick="pi(${x.id})">${esc(x.description)}</div>`).join('')||'<div>لا نتائج</div>'}
+function pi(id){const x=D.catalog.find(y=>y.id==id);W.catalogId=id;
+ [['b1',x.description],['b2',x.unit.trim()],['b4',x.weight],['b5',x.lump],['b6',x.mtrBonus],['b7',x.wghtBonus]].forEach(([i,v])=>{const e=$('#'+i);if(i=='b2'&&![...e.options].some(o=>o.text==v))return;e.value=v});pv()}
+function rw(){return{customerId:V.cid,catalogId:W.catalogId||'',name:f('b1'),unit:f('b2'),qty:f('b3'),weight:f('b4'),lump:f('b5'),mtrBonus:f('b6'),wghtBonus:f('b7'),notes:f('b8')}}
+function pv(){const r=calc(rw(),+D.customers.find(x=>x.id==V.cid).price||0);$('#pvw').innerHTML=`النقاط: <b>${n1(r.p)}</b> · التكلفة: <b>${n1(r.c)}</b>`}
+function sw(id){const o=rw();if(!o.name.trim())return toast('أدخل اسم العمل');if(o.unit=='متر'&&!(+o.mtrBonus))return toast('أدخل قيمة المتر الإضافي');
+ id?Object.assign(D.works.find(x=>x.id==id),o):D.works.push({id:nid('works'),...o});save('works');cl();toast('تم الحفظ ✔');render()}
+const today=()=>new Date().toISOString().slice(0,10);
+function fp(id){const p=D.payments.find(x=>x.id==id)||{date:today(),type:'نقدي'};
+ sh(`<h3>${id?'تعديل دفعة':'دفعة جديدة'}</h3><label>قيمة الدفعة</label><input id="c1" type="number" inputmode="decimal" value="${esc(p.amount)}"><label>التاريخ</label><input id="c2" type="date" value="${esc(p.date)}">
+ <label>طريقة الدفع</label><select id="c3" onchange="$('#ck').style.display=f('c3')=='شيك'?'block':'none'"><option ${p.type=='نقدي'?'selected':''}>نقدي</option><option ${p.type=='شيك'?'selected':''}>شيك</option></select>
+ <div id="ck" style="display:${p.type=='شيك'?'block':'none'}"><label>تاريخ الاستحقاق</label><input id="c4" type="date" value="${esc(p.chequeDate)}"><label>حالة الشيك</label><select id="c5">${['مستحق','مدفوع','مرتجع'].map(s=>`<option ${s==p.status?'selected':''}>${s}</option>`).join('')}</select></div>
+ <label>ملاحظات</label><input id="c6" value="${esc(p.notes)}"><div class="row"><button class="btn2" onclick="cl()">إلغاء</button>${id?`<button class="dng" onclick="del('payments',${id})">حذف</button>`:''}<button onclick="sp(${id||0})">حفظ</button></div>`)}
+function sp(id){if(!(+f('c1')>0))return toast('أدخل قيمة الدفعة');const ch=f('c3')=='شيك';
+ const o={customerId:V.cid,amount:f('c1'),date:f('c2'),type:f('c3'),chequeDate:ch?f('c4'):'',status:ch?f('c5'):'',notes:f('c6')};
+ id?Object.assign(D.payments.find(x=>x.id==id),o):D.payments.push({id:nid('payments'),...o});save('payments');cl();toast('تم الحفظ ✔');render()}
+function del(k,id){if(!confirm('هل تريد الحذف؟'))return;
+ if(k=='customers'){D.works=D.works.filter(x=>x.customerId!=id);D.payments=D.payments.filter(x=>x.customerId!=id);save('works');save('payments')}
+ D[k]=D[k].filter(x=>x.id!=id);save(k);cl();if(k=='customers')V.p='list';render()}
+
+/* ---------- مشاركة / تصدير / استيراد ---------- */
+function share(id){const c=D.customers.find(x=>x.id==id),s=stats(id);
+ const t=`كشف حساب: ${c.name}\nسعر النقطة: ${n1(s.pr)}\nمجموع النقاط: ${n1(s.p)}\nالتكلفة: ${n1(s.c)}\nمجموع الدفعات: ${n1(s.py)}\nالمستحقات: ${n1(s.b)}\n\nالدفعات:\n`+D.payments.filter(x=>x.customerId==id).map(x=>`${x.date} - ${n1(x.amount)} (${x.type}${x.status?' '+x.status:''})`).join('\n');
+ let ph=(c.phone||'').replace(/\D/g,'');if(ph[0]=='0')ph='970'+ph.slice(1);
+ sh(`<h3>إرسال كشف الحساب</h3><pre style="white-space:pre-wrap;font:inherit">${esc(t)}</pre><div class="row"><a class="btn" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}" target="_blank">واتساب</a><a class="btn" href="sms:${ph}?body=${encodeURIComponent(t)}">رسالة SMS</a><button class="btn2" onclick="cl()">إغلاق</button></div>`)}
+async function exp(){const fs=['customers','works','payments'].map(k=>new File([ser(k)],FILES[k],{type:'text/csv'}));
+ if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs,title:'بيانات مصانعة'});return}catch(e){if(e.name=='AbortError')return}}
+ fs.forEach((x,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;a.click()},i*400));toast('جارٍ تنزيل الملفات')}
+function imp(){$('#fi').click()}
+$('#fi').onchange=async e=>{let ok=0;
+ for(const fl of e.target.files){const rows=parse(await fl.text()),h=Object.keys(rows[0]||{}).join();let k=null;
+  if(h.includes('category'))k='catalog';else if(h.includes('catalogId'))k='works';else if(h.includes('amount'))k='payments';else if(h.includes('price')&&h.includes('name'))k='customers';
+  else if(h.includes('Description#3')){toast('هذا ملف قديم، استخدم elec.csv المرفق');continue}
+  if(k){D[k]=rows;save(k);ok++}}
+ e.target.value='';toast(ok?`تم استيراد ${ok} ملف ✔`:'لم يُتعرَّف على الملفات');render()};
+/* ---------- التثبيت والتحديث (PWA) ---------- */
+let REG=null;
+function offSt(){const e=$('#off');if(!e)return;
+ if(!('serviceWorker'in navigator)||!location.protocol.startsWith('http')){e.textContent='⚠️ للعمل دون إنترنت افتح التطبيق من رابط ويب';return}
+ caches.keys().then(k=>{const ok=k.some(x=>x.startsWith('elecworks-'));e.textContent=(ok?'✅ جاهز للعمل دون إنترنت':'⏳ جارٍ تجهيز العمل دون إنترنت…')+(navigator.onLine?'':' (أنت غير متصل)')}).catch(()=>{})}
+addEventListener('online',()=>{toast('عاد الاتصال');offSt()});addEventListener('offline',()=>{toast('وضع دون إنترنت — بياناتك محفوظة');offSt()});
+function chk(m){if(!REG)return m&&toast('التحديث متاح عند فتح التطبيق من رابط (ويب)');REG.update().then(()=>m&&setTimeout(()=>{if(!REG.waiting&&!REG.installing)toast('أنت على أحدث إصدار ✔')},800)).catch(()=>m&&toast('تعذّر الاتصال'))}
+function showUpd(w){$('#upd').style.display='flex';$('#updb').onclick=()=>w.postMessage('SKIP_WAITING')}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ready){try{if(!localStorage.getItem('ew_ready')){localStorage.setItem('ew_ready',1);toast('✅ التطبيق جاهز للعمل دون إنترنت')}}catch(x){}offSt()}});
+ navigator.serviceWorker.register('sw.js').then(r=>{REG=r;navigator.serviceWorker.ready.then(offSt);if(r.waiting&&navigator.serviceWorker.controller)showUpd(r.waiting);
+  r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)showUpd(w)})});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}).catch(()=>{});
+ let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
+boot();
+</script>
+</body>
+</html>
