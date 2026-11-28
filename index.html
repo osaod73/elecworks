@@ -11,10 +11,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مصانعة">
 <style>
-:root{--bg:#f2f4fa;--card:#fff;--tx:#1b1f3b;--mu:#6b7194;--pr:#3f51b5;--pr2:#7c4dff;--ok:#12a150;--er:#e5484d;--bd:#e4e7f2;--r:18px}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#1a1e33;--tx:#eceefb;--mu:#9aa1c7;--bd:#2a3050;--pr:#7c8cff}}
+:root{--bg2:#dfe3f5;--bg:#f2f4fa;--card:#fff;--tx:#1b1f3b;--mu:#6b7194;--pr:#3f51b5;--pr2:#7c4dff;--ok:#12a150;--er:#e5484d;--bd:#e4e7f2;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#1a1e33;--tx:#eceefb;--mu:#9aa1c7;--bd:#2a3050;--pr:#7c8cff;--bg2:#070914}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html{background:var(--bg2)}
+body{max-width:480px;min-height:100vh;margin:0 auto;position:relative;box-shadow:0 0 60px #0003;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 header{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px}
 header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
 .back{background:#ffffff30;border:0;color:#fff;border-radius:12px;padding:6px 12px;margin-bottom:8px;font:inherit}
@@ -32,14 +33,44 @@ button,.btn{font:inherit;border:0;border-radius:14px;padding:11px 16px;backgroun
 .sm{padding:6px 10px;font-size:13px;border-radius:10px}
 input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 10px}
 label{font-size:13px;color:var(--mu)}
-nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:10px 0;font-size:12px}
 nav button.on{color:var(--pr);font-weight:700}nav i{display:block;font-style:normal;font-size:22px}
 #sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:9}
 #sheet.on{display:flex}
-#sheet>div{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.fab{position:fixed;inset-inline-start:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 8px 20px #3f51b566}
-#upd{position:fixed;inset-inline:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--pr);border-radius:16px;padding:12px;display:none;z-index:98;box-shadow:0 8px 24px #0004}
+#sheet>div{max-width:480px;margin:0 auto;background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(90px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 8px 20px #3f51b566}
+#upd{position:fixed;left:0;right:0;margin:0 auto;width:calc(100% - 24px);max-width:456px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--pr);border-radius:16px;padding:12px;display:none;z-index:98;box-shadow:0 8px 24px #0004}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600;font-size:12px}td:first-child,th:first-child{text-align:start}tfoot td{font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.tl{border-radius:20px;padding:18px 8px;color:#fff;text-align:center;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #0003}.tl i{display:block;font-style:normal;font-size:34px;margin-bottom:4px}
+header{position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff1c;pointer-events:none}
+header:before{width:160px;height:160px;top:-60px;left:-40px}header:after{width:90px;height:90px;bottom:-30px;right:30px;background:#ffffff14}
+header>*{position:relative}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes flt{50%{transform:translate(24px,-30px) scale(1.12)}}
+@keyframes pls{50%{transform:scale(1.07);box-shadow:0 0 0 14px #ffffff00}}
+main>*{animation:up .45s both}main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}
+button:active,.tl:active,.item:active{transform:scale(.97)}button,.tl,.item{transition:transform .15s}
+.card{backdrop-filter:blur(6px)}.tl{position:relative;overflow:hidden}.tl:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ffffff22;top:-30px;left:-20px}
+nav button.on i{background:var(--pr);color:#fff;width:48px;margin:0 auto 2px;border-radius:14px;font-size:20px;line-height:30px;filter:none}
+nav i{transition:.2s}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);border-color:transparent}
+#login{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a237e,#3f51b5 45%,#7c4dff);overflow:auto;padding:20px}
+#login.on{display:flex}#login .bl{position:absolute;border-radius:50%;filter:blur(40px);animation:flt 9s ease-in-out infinite;pointer-events:none}
+.lc{position:relative;width:100%;max-width:340px;margin:auto;background:#ffffff1f;border:1px solid #ffffff40;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:28px;padding:26px 22px;color:#fff;text-align:center;box-shadow:0 20px 60px #0004;animation:up .6s both}
+.lc img{width:84px;height:84px;border-radius:24px;background:#fff;padding:6px;animation:pls 2.4s infinite}
+.lc h2{margin:12px 0 2px;font-size:24px}.lc p{margin:0 0 18px;opacity:.85;font-size:13px}
+.lf{position:relative;width:88%;margin:0 auto 12px}.lf span{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);opacity:.8}
+.lf input{margin:0;width:100%;padding:13px 40px;background:#ffffff26;border:1px solid #ffffff40;color:#fff;border-radius:16px;text-align:start}
+.lf input::placeholder{color:#ffffffb0}.lf input:focus{background:#ffffff38;outline:2px solid #fff8}
+.lf .ey{inset-inline-start:auto;inset-inline-end:10px;cursor:pointer;padding:6px}
+.lb{width:88%;margin-top:6px;padding:14px;border-radius:16px;background:#fff;color:#3f51b5;font-weight:700;font-size:17px;position:relative;overflow:hidden}
+.lb:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,#fff0,#7c4dff44,#fff0);transform:skewX(-20deg);animation:shn 2.8s infinite}
+@keyframes shn{to{left:130%}}
+.le{min-height:20px;font-size:13px;color:#ffd3d6;margin-bottom:6px}.ll{display:inline-block;margin-top:14px;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99}
 .tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs .on{background:var(--pr);color:#fff}
 .pick{max-height:170px;overflow:auto;border:1px solid var(--bd);border-radius:12px}.pick div{padding:9px 12px;border-bottom:1px solid var(--bd);font-size:14px}
@@ -48,6 +79,7 @@ nav button.on{color:var(--pr);font-weight:700}nav i{display:block;font-style:nor
 </style>
 </head>
 <body>
+<div id="login"></div>
 <header id="hd"></header>
 <main id="mn"></main>
 <nav id="nv"></nav>
@@ -102,14 +134,15 @@ const nid=k=>Math.max(0,...D[k].map(x=>+x.id||0))+1;
 
 /* ---------- العرض ---------- */
 function render(){const cu=D.customers.find(x=>x.id==V.cid);let h='',m='';
- $('#nv').innerHTML=[['home','🏠','الرئيسية'],['list','👥','الزبائن'],['data','💾','البيانات']].map(([p,i,t])=>`<button class="${V.p==p||(V.p=='cust'&&p=='list')?'on':''}" onclick="go('${p}')"><i>${i}</i>${t}</button>`).join('');
+ $('#nv').innerHTML=[['home','🏠','الرئيسية'],['list','👥','الزبائن'],['works','🛠','الأعمال'],['pays','💰','الدفعات'],['rep','📊','التقارير']].map(([p,i,t])=>`<button class="${V.p==p||(V.p=='cust'&&p=='list')?'on':''}" onclick="go('${p}')"><i>${i}</i>${t}</button>`).join('');
  if(V.p=='home'){let T={c:0,py:0};D.customers.forEach(x=>{const s=stats(x.id);T.c+=s.c;T.py+=s.py});
-  h=`<h1>مصانعة في أعمال الكهرباء</h1><p>حسب الكيل الموحد في فلسطين</p>`;
+  h=`<div class="row"><div><h1>مصانعة في أعمال الكهرباء</h1><p>أهلاً ${esc(AU?.name||'')} 👋 · حسب الكيل الموحد في فلسطين</p></div><button class="back" style="margin:0" onclick="out()">⎋ خروج</button></div>`;
   m=`<div class="grid"><div class="st"><span>عدد الزبائن</span><b>${D.customers.length}</b></div><div class="st"><span>بنود الأعمال</span><b>${D.works.length}</b></div>
   <div class="st"><span>إجمالي التكلفة</span><b>${n1(T.c)}</b></div><div class="st"><span>إجمالي الدفعات</span><b class="grn">${n1(T.py)}</b></div></div>
   <div class="card" style="margin-top:12px"><span style="color:var(--mu)">إجمالي المستحقات</span><b class="red" style="font-size:26px;display:block">${n1(T.c-T.py)}</b></div>
   ${D.catalog.length?'':`<div class="card">⚠️ لم يُحمَّل ملف بنود الأعمال (elec.csv).<br><br><button onclick="imp()">اختيار elec.csv</button></div>`}
-  <button style="width:100%" onclick="go('list')">ابدأ: إدارة الزبائن</button>`}
+  <div class="tiles"><div class="tl" style="background:linear-gradient(135deg,#6a6fc0,#4b4f9c)" onclick="go('works')"><i>🛠</i>أعمال</div><div class="tl" style="background:linear-gradient(135deg,#3a3d4a,#1f2129)" onclick="go('list')"><i>👥</i>زبائن</div><div class="tl" style="background:linear-gradient(135deg,#d6404f,#a02a38)" onclick="go('rep')"><i>📊</i>تقارير</div><div class="tl" style="background:linear-gradient(135deg,#a64fc0,#7b2f94)" onclick="go('pays')"><i>💰</i>دفعات</div></div>
+  <button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
  if(V.p=='list'){h=`<h1>الزبائن</h1><p>${D.customers.length} زبون</p>`;
   m=`<input id="q" placeholder="🔍 بحث بالاسم أو الهاتف" oninput="lst()"><div id="ls"></div><button class="fab" onclick="fc()">+</button>`}
  if(V.p=='cust'&&cu){const s=stats(cu.id);
@@ -121,13 +154,30 @@ function render(){const cu=D.customers.find(x=>x.id==V.cid);let h='',m='';
   ${V.tab=='w'?D.works.filter(w=>w.customerId==cu.id).map(w=>{const r=calc(w,s.pr);return`<div class="card item" onclick="fw(${w.id})"><b>${esc(w.name)}</b><div class="row"><small>${n1(w.qty)} ${esc(w.unit)} · ${n1(r.p)} نقطة</small><b>${n1(r.c)}</b></div></div>`}).join('')||'<p class="card">لا أعمال بعد</p>':
   D.payments.filter(x=>x.customerId==cu.id).map(x=>`<div class="card item" onclick="fp(${x.id})"><div class="row"><b>${n1(x.amount)}</b><span class="tag">${esc(x.type)}${x.status?' · '+esc(x.status):''}</span></div><small>${esc(x.date)} ${x.chequeDate?'· استحقاق '+esc(x.chequeDate):''} ${esc(x.notes)}</small></div>`).join('')||'<p class="card">لا دفعات بعد</p>'}
   <button class="fab" onclick="${V.tab=='w'?'fw()':'fp()'}">+</button>`}
+if(V.p=='works'||V.p=='pays'){const W_=V.p=='works',c2=D.customers.find(x=>x.id==V.cid);
+  h=`<h1>${W_?'الأعمال':'الدفعات'}</h1><p>${W_?'أعمال الكهرباء المنجزة لكل زبون':'دفعات الزبائن نقداً أو شيكات'}</p>`;
+  m=`<div class="card">${pickC()}</div>`+(c2?cpage(c2,W_):'<p class="card">اختر زبوناً من القائمة أعلاه</p>')}
+ if(V.p=='rep'){let T={p:0,c:0,py:0};
+  const rows=D.customers.map(c=>{const t=stats(c.id);T.p+=t.p;T.c+=t.c;T.py+=t.py;return`<tr onclick="go('cust',${c.id})"><td>${esc(c.name)}</td><td>${n1(t.p)}</td><td>${n1(t.c)}</td><td>${n1(t.py)}</td><td class="${t.b>0?'red':'grn'}">${n1(t.b)}</td></tr>`}).join('');
+  h=`<h1>التقارير</h1><p>كشف حسابات جميع الزبائن</p>`;
+  m=`<div class="card" style="overflow:auto"><table><thead><tr><th>الزبون</th><th>النقاط</th><th>التكلفة</th><th>الدفعات</th><th>المستحق</th></tr></thead><tbody>${rows||'<tr><td colspan=5>لا يوجد زبائن</td></tr>'}</tbody>
+  <tfoot><tr><td>المجموع</td><td>${n1(T.p)}</td><td>${n1(T.c)}</td><td>${n1(T.py)}</td><td class="red">${n1(T.c-T.py)}</td></tr></tfoot></table></div>
+  <button style="width:100%;margin-bottom:10px" onclick="shareRep()">📤 مشاركة التقرير</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
  if(V.p=='data'){h=`<h1>البيانات</h1><p>ملفات CSV منفصلة عن التطبيق</p>`;
-  m=`<div class="card">إصدار التطبيق: 1.3.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
+  m=`<div class="card">إصدار التطبيق: 1.5.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
   <div class="card">البيانات تُحفظ في ذاكرة المتصفح بصيغة CSV، ويمكنك تصديرها أو استيرادها في أي وقت.</div>
   <button style="width:100%;margin-bottom:10px" onclick="exp()">⬇️ تصدير الملفات (customers / works / payments)</button>
   <button class="btn2" style="width:100%;margin-bottom:10px" onclick="imp()">⬆️ استيراد ملفات CSV</button>
   <div class="card">بنود الأعمال: ${D.catalog.length} بند · الزبائن: ${D.customers.length} · الأعمال: ${D.works.length} · الدفعات: ${D.payments.length}</div>`}
  $('#hd').innerHTML=h;$('#mn').innerHTML=m;if(V.p=='data'&&typeof offSt=='function')offSt();if(V.p=='list')lst()}
+const pickC=()=>`<select style="margin:0" onchange="V.cid=+this.value||null;render()"><option value="">— اختر الزبون —</option>${D.customers.map(c=>`<option value="${c.id}" ${c.id==V.cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+function cpage(cu,isW){const t=stats(cu.id);
+ const g=isW?`<div class="st"><span>مجموع النقاط</span><b>${n1(t.p)}</b></div><div class="st"><span>التكلفة</span><b>${n1(t.c)}</b></div>`:`<div class="st"><span>مجموع الدفعات</span><b class="grn">${n1(t.py)}</b></div><div class="st"><span>المستحقات</span><b class="red">${n1(t.b)}</b></div>`;
+ const l=isW?D.works.filter(w=>w.customerId==cu.id).map(w=>{const r=calc(w,t.pr);return`<div class="card item" onclick="fw(${w.id})"><b>${esc(w.name)}</b><div class="row"><small>${n1(w.qty)} ${esc(w.unit)} · ${n1(r.p)} نقطة</small><b>${n1(r.c)}</b></div></div>`}).join('')||'<p class="card">لا أعمال بعد</p>'
+ :D.payments.filter(x=>x.customerId==cu.id).map(x=>`<div class="card item" onclick="fp(${x.id})"><div class="row"><b>${n1(x.amount)}</b><span class="tag">${esc(x.type)}${x.status?' · '+esc(x.status):''}</span></div><small>${esc(x.date)} ${x.chequeDate?'· استحقاق '+esc(x.chequeDate):''} ${esc(x.notes)}</small></div>`).join('')||'<p class="card">لا دفعات بعد</p>';
+ return`<div class="grid" style="margin-bottom:12px">${g}</div>${l}<button class="fab" onclick="${isW?'fw()':'fp()'}">+</button>`}
+function shareRep(){let T={c:0,py:0};const t='تقرير حسابات الزبائن\n'+D.customers.map(c=>{const s=stats(c.id);T.c+=s.c;T.py+=s.py;return`${c.name}: تكلفة ${n1(s.c)} | دفعات ${n1(s.py)} | مستحق ${n1(s.b)}`}).join('\n')+`\n\nالمجموع: تكلفة ${n1(T.c)} | دفعات ${n1(T.py)} | مستحق ${n1(T.c-T.py)}`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t))}
 function go(p,id){V.p=p;if(id)V.cid=id;scrollTo(0,0);render()}
 function lst(){const q=($('#q')?.value||'').trim();
  $('#ls').innerHTML=D.customers.filter(c=>!q||(c.name+c.phone).includes(q)).map(c=>{const s=stats(c.id);
@@ -195,6 +245,32 @@ $('#fi').onchange=async e=>{let ok=0;
   else if(h.includes('Description#3')){toast('هذا ملف قديم، استخدم elec.csv المرفق');continue}
   if(k){D[k]=rows;save(k);ok++}}
  e.target.value='';toast(ok?`تم استيراد ${ok} ملف ✔`:'لم يُتعرَّف على الملفات');render()};
+/* ---------- تسجيل الدخول (قفل محلي على الجهاز) ---------- */
+let AU=null;try{AU=JSON.parse(localStorage.getItem('ew_auth')||'null')}catch(e){}
+async function hs(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ew|'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'ew|'+t)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}}
+function lg(){const reg=!AU,L=$('#login');
+ L.innerHTML=`<div class="bl" style="width:260px;height:260px;background:#7c4dff;top:-70px;right:-60px"></div><div class="bl" style="width:220px;height:220px;background:#29b6f6;bottom:-60px;left:-50px;animation-delay:-4s"></div>
+ <div class="lc" id="lc"><img src="icons/icon-192.png" alt=""><h2>مصانعة</h2><p>${reg?'مرحباً بك! أنشئ حسابك للبدء':'مصانعة في أعمال الكهرباء'}</p>
+ ${reg?`<div class="lf"><span>🙂</span><input id="l0" placeholder="الاسم" autocomplete="name"></div>`:''}
+ <div class="lf"><span>🪪</span><input id="l1" placeholder="رقم الهوية الشخصية" inputmode="numeric" autocomplete="username" value="${reg?'':esc(AU.id)}"></div>
+ <div class="lf"><span>🔑</span><input id="l2" type="password" placeholder="رمز الدخول" autocomplete="${reg?'new-password':'current-password'}"><span class="ey" onclick="const i=$('#l2');i.type=i.type=='password'?'text':'password'">👁</span></div>
+ ${reg?`<div class="lf"><span>🔑</span><input id="l3" type="password" placeholder="تأكيد رمز الدخول" autocomplete="new-password"></div>`:''}
+ <div class="le" id="le"></div><button class="lb" onclick="lgo()">${reg?'إنشاء الحساب':'تسجيل الدخول'}</button>
+ ${reg?'':'<br><span class="ll" onclick="lrs()">نسيت رمز الدخول؟</span>'}</div>`;
+ L.classList.add('on');L.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key=='Enter')lgo()}))}
+function lerr(m){$('#le').textContent=m;const c=$('#lc');c.style.animation='none';void c.offsetWidth;c.style.animation='shake .4s'}
+async function lgo(){const id=f('l1').trim(),pw=f('l2');
+ if(!id)return lerr('من فضلك أدخل رقم هويتك');if(!pw)return lerr('من فضلك أدخل رمز الدخول');
+ if(!AU){const nm=f('l0').trim();if(!nm)return lerr('أدخل اسمك');if(pw.length<4)return lerr('رمز الدخول 4 أحرف أو أرقام على الأقل');if(pw!=f('l3'))return lerr('تأكيد الرمز غير مطابق');
+  AU={id,name:nm,pw:await hs(pw)};try{localStorage.setItem('ew_auth',JSON.stringify(AU))}catch(e){}}
+ else{if(id!=AU.id)return lerr('رقم الهوية ليس له حساب!');if(await hs(pw)!=AU.pw)return lerr('رمز الدخول خطأ!')}
+ try{sessionStorage.setItem('ew_in','1')}catch(e){}$('#login').classList.remove('on');toast('تم تسجيل دخولك بنجاح ✔');render()}
+function lrs(){if(!confirm('سيتم حذف حساب الدخول فقط لإنشاء حساب جديد، وتبقى بياناتك (الزبائن والأعمال والدفعات) كما هي. متابعة؟'))return;
+ try{localStorage.removeItem('ew_auth');sessionStorage.removeItem('ew_in')}catch(e){}AU=null;lg()}
+function out(){try{sessionStorage.removeItem('ew_in')}catch(e){}lg()}
+let IN=false;try{IN=sessionStorage.getItem('ew_in')=='1'}catch(e){}
+if(!AU||!IN)lg();
+
 /* ---------- التثبيت والتحديث (PWA) ---------- */
 let REG=null;
 function offSt(){const e=$('#off');if(!e)return;
