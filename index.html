@@ -183,7 +183,7 @@ if(V.p=='works'||V.p=='pays'){const W_=V.p=='works',c2=D.customers.find(x=>x.id=
   <button style="width:100%;margin-bottom:10px" onclick="shareRep()">📤 مشاركة التقرير</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
 if(V.p=='inv'&&cu){h=`<div class="row noprint"><button class="back" style="margin:0" onclick="go('cust')">‹ رجوع</button><button class="back" style="margin:0" onclick="print()">🖨 طباعة / حفظ PDF</button></div><h1 style="margin-top:8px">فاتورة ${esc(cu.name)}</h1>`;m=invoice(cu)}
  if(V.p=='data'){h=`<h1>البيانات</h1><p>ملفات CSV منفصلة عن التطبيق</p>`;
-  m=`<div class="card">إصدار التطبيق: 1.7.1 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
+  m=`<div class="card">إصدار التطبيق: 1.7.2 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
   <div class="card">البيانات تُحفظ في ذاكرة المتصفح بصيغة CSV، ويمكنك تصديرها أو استيرادها في أي وقت.</div>
   <button style="width:100%;margin-bottom:10px" onclick="exp()">⬇️ تصدير الملفات (customers / works / payments)</button>
   <button class="btn2" style="width:100%;margin-bottom:10px" onclick="imp()">⬆️ استيراد ملفات CSV</button>
@@ -288,10 +288,19 @@ function del(k,id){if(!confirm('هل تريد الحذف؟'))return;
  D[k]=D[k].filter(x=>x.id!=id);save(k);cl();if(k=='customers')V.p='list';render()}
 
 /* ---------- مشاركة / تصدير / استيراد ---------- */
-function share(id){const c=D.customers.find(x=>x.id==id),s=stats(id);
- const t=`كشف حساب: ${c.name}\nسعر النقطة: ${n1(s.pr)}\nمجموع النقاط: ${n1(s.p)}\nالتكلفة: ${n1(s.c)}\nمجموع الدفعات: ${n1(s.py)}\nالمستحقات: ${n1(s.b)}\n\nالدفعات:\n`+D.payments.filter(x=>x.customerId==id).map(x=>`${x.date} - ${n1(x.amount)} (${x.type}${x.status?' '+x.status:''})`).join('\n');
- let ph=(c.phone||'').replace(/\D/g,'');if(ph[0]=='0')ph='970'+ph.slice(1);
- sh(`<h3>إرسال كشف الحساب</h3><pre style="white-space:pre-wrap;font:inherit">${esc(t)}</pre><div class="row"><a class="btn" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}" target="_blank">واتساب</a><a class="btn" href="sms:${ph}?body=${encodeURIComponent(t)}">رسالة SMS</a><button class="btn2" onclick="cl()">إغلاق</button></div>`)}
+function stmt(id,wa){const c=D.customers.find(x=>x.id==id),t=stats(id),b=x=>wa?'*'+x+'*':x,L='━━━━━━━━━━━━━━',ps=D.payments.filter(x=>x.customerId==id),mx=12;
+ const bal=t.b>0?`🔴 ${b('المستحق: '+n1(t.b))}`:t.b<0?`🟢 ${b('رصيد لصالح الزبون: '+n1(-t.b))}`:`✅ ${b('الحساب مسدَّد بالكامل')}`;
+ const pl=ps.slice(-mx).map((x,i)=>`${ps.length>mx?ps.length-mx+i+1:i+1}) ${x.date||'—'}  ›  ${b(n1(x.amount))}  (${x.type}${x.status?' - '+x.status:''})`);
+ return[`🧾 ${b('كشف حساب')}`,`🏢 ${PR.name||'مصانعة في أعمال الكهرباء'}`,L,`👤 ${b('الزبون:')} ${c.name}`,`📅 ${b('التاريخ:')} ${today()}`,`💲 ${b('سعر النقطة:')} ${n1(t.pr)}`,L,
+ `📊 ${b('ملخص الحساب')}`,`▫️ مجموع النقاط: ${n1(t.p)}`,`▫️ إجمالي الأعمال: ${n1(t.c)}`,`▫️ مجموع الدفعات: ${n1(t.py)}`,'',bal,
+ ...(ps.length?[L,`💰 ${b('الدفعات ('+ps.length+')')}`,...(ps.length>mx?[`… و${ps.length-mx} دفعات سابقة`]:[]),...pl]:[]),
+ L,'شكراً لتعاملكم معنا 🙏'+(PR.phone?`\n📞 ${PR.phone}`:'')].join('\n')}
+function share(id){const c=D.customers.find(x=>x.id==id);let ph=(c.phone||'').replace(/\D/g,'');if(ph[0]=='0')ph='970'+ph.slice(1);
+ const w=stmt(id,true),p=stmt(id,false);window.ST={w,p};
+ sh(`<h3>إرسال كشف الحساب</h3><div style="background:linear-gradient(180deg,#e7f8ee,#d6f1e1);color:#12301f;border-radius:18px 18px 4px 18px;padding:14px 16px;white-space:pre-wrap;line-height:1.9;font-size:15px;border:1px solid #b8e3c9;margin-bottom:14px;max-height:48vh;overflow:auto">${esc(p)}</div>
+ <div class="grid" style="margin-bottom:10px"><a class="btn" style="text-align:center;background:#12a150" href="https://wa.me/${ph}?text=${encodeURIComponent(w)}" target="_blank">💬 واتساب</a><a class="btn" style="text-align:center" href="sms:${ph}?body=${encodeURIComponent(p)}">✉️ رسالة SMS</a>
+ <button class="btn2" onclick="navigator.clipboard&&navigator.clipboard.writeText(ST.p).then(()=>toast('تم النسخ ✔'))">📋 نسخ</button><button class="btn2" onclick="navigator.share?navigator.share({text:ST.p}).catch(()=>{}):toast('المشاركة غير مدعومة')">📤 مشاركة</button></div>
+ <button class="btn2" style="width:100%" onclick="cl()">إغلاق</button>`)}
 async function exp(){const fs=['customers','works','payments'].map(k=>new File([ser(k)],FILES[k],{type:'text/csv'}));
  if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs,title:'بيانات مصانعة'});return}catch(e){if(e.name=='AbortError')return}}
  fs.forEach((x,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;a.click()},i*400));toast('جارٍ تنزيل الملفات')}
