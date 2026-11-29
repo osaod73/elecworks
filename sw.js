@@ -1,4 +1,4 @@
-const VERSION='1.7.1',CACHE='elecworks-'+VERSION;
+const VERSION='1.7.0',CACHE='elecworks-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','data/elec.js','data/customers.js','data/works.js','data/payments.js','data/elec.csv','data/customers.csv','data/works.csv','data/payments.csv'];
 // التجهيز: تنزيل كل الملفات مسبقاً. إن فشل أي ملف يُعاد المحاولة لاحقاً ولا يُفعَّل الإصدار ناقصاً
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))))));

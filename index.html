@@ -83,8 +83,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);border-color
 .inv .tot{margin:12px 0 0 auto;width:62%;min-width:200px}.inv .tot div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e4e7f2}
 .inv .tot .gt{background:#3f51b5;color:#fff;padding:8px;border-radius:10px;font-weight:700;border:0;margin-top:6px}
 .inv h4{margin:14px 0 6px;color:#3f51b5}
-.sigs{display:flex;gap:20px;margin-top:26px;text-align:center}.sigs>div{flex:1;border-top:1px solid #1b1f3b;padding-top:6px;position:relative;min-height:70px}
-.sigs img{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);max-height:62px;max-width:90%}
+.sigs{display:flex;gap:20px;margin-top:26px;text-align:center}.sigs>div{flex:1;border-top:1px solid #1b1f3b;padding-top:6px;min-height:110px}.sigs small{display:block;color:#6b7194}
+.sigs img{display:block;margin:6px auto 0;max-height:64px;max-width:90%}
 .inv .ft{text-align:center;color:#6b7194;font-size:11px;margin-top:16px;border-top:1px solid #e4e7f2;padding-top:8px}
 #sg{width:100%;height:150px;touch-action:none;background:#fff;border:2px dashed var(--bd);border-radius:14px}
 @media print{header,nav,.fab,#upd,#toast,#sheet,#login,.noprint{display:none!important}html,body{background:#fff!important;max-width:none;box-shadow:none;padding:0!important}main{padding:0;margin:0}main>*{animation:none!important}.inv{box-shadow:none;border-radius:0;padding:0}@page{size:A4;margin:12mm}}
@@ -183,7 +183,7 @@ if(V.p=='works'||V.p=='pays'){const W_=V.p=='works',c2=D.customers.find(x=>x.id=
   <button style="width:100%;margin-bottom:10px" onclick="shareRep()">📤 مشاركة التقرير</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
 if(V.p=='inv'&&cu){h=`<div class="row noprint"><button class="back" style="margin:0" onclick="go('cust')">‹ رجوع</button><button class="back" style="margin:0" onclick="print()">🖨 طباعة / حفظ PDF</button></div><h1 style="margin-top:8px">فاتورة ${esc(cu.name)}</h1>`;m=invoice(cu)}
  if(V.p=='data'){h=`<h1>البيانات</h1><p>ملفات CSV منفصلة عن التطبيق</p>`;
-  m=`<div class="card">إصدار التطبيق: 1.7.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
+  m=`<div class="card">إصدار التطبيق: 1.7.1 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
   <div class="card">البيانات تُحفظ في ذاكرة المتصفح بصيغة CSV، ويمكنك تصديرها أو استيرادها في أي وقت.</div>
   <button style="width:100%;margin-bottom:10px" onclick="exp()">⬇️ تصدير الملفات (customers / works / payments)</button>
   <button class="btn2" style="width:100%;margin-bottom:10px" onclick="imp()">⬆️ استيراد ملفات CSV</button>
@@ -218,7 +218,7 @@ function invoice(cu){const t=stats(cu.id),d=(IV[cu.id]||{}).date||today(),ws=D.w
  <table><thead><tr><th>م</th><th>البند</th><th>الكيلة</th><th>الكمية</th><th>النقاط</th><th>المبلغ</th></tr></thead><tbody>${ws.map((w,i)=>{const r=calc(w,t.pr);return`<tr><td>${i+1}</td><td style="text-align:start">${esc(w.name)}</td><td>${esc(w.unit)}</td><td>${n1(w.qty)}</td><td>${n1(r.p)}</td><td>${n1(r.c)}</td></tr>`}).join('')||'<tr><td colspan=6>لا توجد أعمال</td></tr>'}</tbody></table>
  <div class="tot"><div><span>مجموع النقاط</span><b>${n1(t.p)}</b></div><div><span>إجمالي الأعمال</span><b>${n1(t.c)}</b></div><div><span>الدفعات المستلمة</span><b>${n1(t.py)}</b></div><div class="gt"><span>المبلغ المستحق</span><b>${n1(t.b)}</b></div></div>
  ${ps.length?`<h4>الدفعات</h4><table><thead><tr><th>التاريخ</th><th>الطريقة</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>${ps.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}${x.chequeDate?' ('+esc(x.chequeDate)+')':''}</td><td>${esc(x.status)||'—'}</td><td>${n1(x.amount)}</td></tr>`).join('')}</tbody></table>`:''}
- <div class="sigs"><div style="cursor:pointer" onclick="fpr()">${PR.sig?`<img src="${PR.sig}" alt="">`:''}<b>${esc(PR.owner||'صاحب المنشأة')}</b><br><small>توقيع صاحب المنشأة</small></div><div><b>الزبون</b><br><small>الاستلام والتوقيع</small></div></div>
+ <div class="sigs"><div style="cursor:pointer" onclick="fpr()"><small>توقيع صاحب المنشأة</small><b>${esc(PR.owner||'صاحب المنشأة')}</b>${PR.sig?`<img src="${PR.sig}" alt="">`:''}</div><div><small>توقيع الزبون (الاستلام)</small><b>${esc(cu.name)}</b></div></div>
  <div class="ft">شكراً لتعاملكم معنا${PR.phone?' · '+esc(PR.phone):''}</div></div>
  <div class="grid noprint" style="margin-top:12px"><button class="btn2" onclick="fin()">🔢 رقم الفاتورة</button><button class="btn2" onclick="chLogo()">🖼 تغيير الشعار</button></div>
  <button class="btn2 noprint" style="width:100%;margin-top:10px" onclick="fpr()">✏️ ${PR.sig||PR.name?'تعديل بيانات المنشأة والتوقيع':'إضافة بيانات المنشأة والتوقيع'}</button>`}
