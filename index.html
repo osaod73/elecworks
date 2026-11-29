@@ -102,6 +102,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);border-color
 <nav id="nv"></nav>
 <div id="upd" class="row"><span>🔄 يتوفر إصدار جديد</span><button class="sm" id="updb">تحديث الآن</button></div>
 <div id="sheet"></div><div id="toast"></div>
+<input type="file" id="lgf" accept="image/*" hidden>
 <input type="file" id="fi" accept=".csv,text/csv" multiple hidden>
 <script src="data/elec.js"></script>
 <script src="data/customers.js"></script>
@@ -159,7 +160,7 @@ function render(){const cu=D.customers.find(x=>x.id==V.cid);let h='',m='';
   <div class="card" style="margin-top:12px"><span style="color:var(--mu)">إجمالي المستحقات</span><b class="red" style="font-size:26px;display:block">${n1(T.c-T.py)}</b></div>
   ${D.catalog.length?'':`<div class="card">⚠️ لم يُحمَّل ملف بنود الأعمال (elec.csv).<br><br><button onclick="imp()">اختيار elec.csv</button></div>`}
   <div class="tiles"><div class="tl" style="background:linear-gradient(135deg,#6a6fc0,#4b4f9c)" onclick="go('works')"><i>🛠</i>أعمال</div><div class="tl" style="background:linear-gradient(135deg,#3a3d4a,#1f2129)" onclick="go('list')"><i>👥</i>زبائن</div><div class="tl" style="background:linear-gradient(135deg,#d6404f,#a02a38)" onclick="go('rep')"><i>📊</i>تقارير</div><div class="tl" style="background:linear-gradient(135deg,#a64fc0,#7b2f94)" onclick="go('pays')"><i>💰</i>دفعات</div></div>
-  <button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
+  <button class="btn2" style="width:100%;margin-bottom:10px" onclick="fpr()">🏢 بيانات المنشأة والتوقيع</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
  if(V.p=='list'){h=`<h1>الزبائن</h1><p>${D.customers.length} زبون</p>`;
   m=`<input id="q" placeholder="🔍 بحث بالاسم أو الهاتف" oninput="lst()"><div id="ls"></div><button class="fab" onclick="fc()">+</button>`}
  if(V.p=='cust'&&cu){const s=stats(cu.id);
@@ -182,7 +183,7 @@ if(V.p=='works'||V.p=='pays'){const W_=V.p=='works',c2=D.customers.find(x=>x.id=
   <button style="width:100%;margin-bottom:10px" onclick="shareRep()">📤 مشاركة التقرير</button><button class="btn2" style="width:100%" onclick="go('data')">💾 البيانات والنسخ الاحتياطي</button>`}
 if(V.p=='inv'&&cu){h=`<div class="row noprint"><button class="back" style="margin:0" onclick="go('cust')">‹ رجوع</button><button class="back" style="margin:0" onclick="print()">🖨 طباعة / حفظ PDF</button></div><h1 style="margin-top:8px">فاتورة ${esc(cu.name)}</h1>`;m=invoice(cu)}
  if(V.p=='data'){h=`<h1>البيانات</h1><p>ملفات CSV منفصلة عن التطبيق</p>`;
-  m=`<div class="card">إصدار التطبيق: 1.6.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
+  m=`<div class="card">إصدار التطبيق: 1.7.0 · <span id="off">…</span><br> <button class="btn2 sm" onclick="chk(true)" style="margin-inline-start:8px">بحث عن تحديث</button></div>
   <div class="card">البيانات تُحفظ في ذاكرة المتصفح بصيغة CSV، ويمكنك تصديرها أو استيرادها في أي وقت.</div>
   <button style="width:100%;margin-bottom:10px" onclick="exp()">⬇️ تصدير الملفات (customers / works / payments)</button>
   <button class="btn2" style="width:100%;margin-bottom:10px" onclick="imp()">⬆️ استيراد ملفات CSV</button>
@@ -197,20 +198,33 @@ function cpage(cu,isW){const t=stats(cu.id);
  return`<div class="grid" style="margin-bottom:12px">${g}</div>${l}<button class="fab" onclick="${isW?'fw()':'fp()'}">+</button>`}
 function shareRep(){let T={c:0,py:0};const t='تقرير حسابات الزبائن\n'+D.customers.map(c=>{const s=stats(c.id);T.c+=s.c;T.py+=s.py;return`${c.name}: تكلفة ${n1(s.c)} | دفعات ${n1(s.py)} | مستحق ${n1(s.b)}`}).join('\n')+`\n\nالمجموع: تكلفة ${n1(T.c)} | دفعات ${n1(T.py)} | مستحق ${n1(T.c-T.py)}`;
  if(navigator.share)navigator.share({text:t}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t))}
+const FB='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3f51b5"/><path d="M36 8 20 36h10l-4 20 18-30H33z" fill="#ffd54f"/></svg>');
+let IV={};try{IV=JSON.parse(localStorage.getItem('ew_inv')||'{}')}catch(e){}
+function fin(){const v=IV[V.cid]||{};
+ sh(`<h3>بيانات الفاتورة</h3><label>رقم الفاتورة (يدوي)</label><input id="i1" value="${esc(v.no)}" placeholder="مثال: 2026/015" inputmode="text"><label>تاريخ الفاتورة</label><input id="i2" type="date" value="${esc(v.date||today())}">
+ <div class="row"><button class="btn2" onclick="cl()">إلغاء</button><button onclick="sin()">حفظ</button></div>`)}
+function sin(){IV[V.cid]={no:f('i1').trim(),date:f('i2')||today()};try{localStorage.setItem('ew_inv',JSON.stringify(IV))}catch(e){toast('تعذّر الحفظ')}cl();toast('تم الحفظ ✔');render()}
+function svp(){try{localStorage.setItem('ew_profile',JSON.stringify(PR))}catch(e){toast('تعذّر الحفظ (الصورة كبيرة)')}}
+function chLogo(){$('#lgf').click()}
+$('#lgf').onchange=e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;const r=new FileReader();
+ r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,320/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  PR.logo=c.toDataURL('image/png');svp();toast('تم تغيير الشعار ✔');if($('#sheet').classList.contains('on'))fpr();render()};i.onerror=()=>toast('تعذّر قراءة الصورة');i.src=r.result};r.readAsDataURL(fl)};
+function rlogo(){delete PR.logo;svp();toast('تمت استعادة الشعار الافتراضي');fpr();render()}
 let PR={};try{PR=JSON.parse(localStorage.getItem('ew_profile')||'{}')}catch(e){}
-function invoice(cu){const t=stats(cu.id),d=today(),ws=D.works.filter(w=>w.customerId==cu.id),ps=D.payments.filter(x=>x.customerId==cu.id);
- const no=`INV-${cu.id}-${d.replace(/-/g,'')}`;
- return`<div class="inv"><div class="ih"><img src="icons/icon-192.png" alt=""><div><h2>${esc(PR.name||'مصانعة في أعمال الكهرباء')}</h2><small>${esc(PR.addr||'')}${PR.phone?' · هاتف: '+esc(PR.phone):''}</small></div><div class="no"><small>فاتورة</small><b>${no}</b><small>${d}</small></div></div>
+function invoice(cu){const t=stats(cu.id),d=(IV[cu.id]||{}).date||today(),ws=D.works.filter(w=>w.customerId==cu.id),ps=D.payments.filter(x=>x.customerId==cu.id);
+ const no=(IV[cu.id]||{}).no||'';
+ return`<div class="inv"><div class="ih" style="cursor:pointer" onclick="fpr()"><img src="${PR.logo||'icons/icon-192.png'}" onerror="this.onerror=null;this.src=FB" alt=""><div><h2>${esc(PR.name||'مصانعة في أعمال الكهرباء')}</h2><small>${esc(PR.addr||'')}${PR.phone?' · هاتف: '+esc(PR.phone):''}</small></div><div class="no" style="cursor:pointer" onclick="event.stopPropagation();fin()"><small>فاتورة رقم</small><b>${no?esc(no):'—'}</b><small>${d}</small></div></div>
  <div class="meta"><div><span>الزبون</span><b>${esc(cu.name)}</b></div><div><span>الهاتف</span><b>${esc(cu.phone)||'—'}</b></div><div><span>العنوان</span>${esc(cu.address)||'—'}</div><div><span>سعر النقطة</span><b>${n1(t.pr)}</b></div></div>
  <table><thead><tr><th>م</th><th>البند</th><th>الكيلة</th><th>الكمية</th><th>النقاط</th><th>المبلغ</th></tr></thead><tbody>${ws.map((w,i)=>{const r=calc(w,t.pr);return`<tr><td>${i+1}</td><td style="text-align:start">${esc(w.name)}</td><td>${esc(w.unit)}</td><td>${n1(w.qty)}</td><td>${n1(r.p)}</td><td>${n1(r.c)}</td></tr>`}).join('')||'<tr><td colspan=6>لا توجد أعمال</td></tr>'}</tbody></table>
  <div class="tot"><div><span>مجموع النقاط</span><b>${n1(t.p)}</b></div><div><span>إجمالي الأعمال</span><b>${n1(t.c)}</b></div><div><span>الدفعات المستلمة</span><b>${n1(t.py)}</b></div><div class="gt"><span>المبلغ المستحق</span><b>${n1(t.b)}</b></div></div>
  ${ps.length?`<h4>الدفعات</h4><table><thead><tr><th>التاريخ</th><th>الطريقة</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>${ps.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}${x.chequeDate?' ('+esc(x.chequeDate)+')':''}</td><td>${esc(x.status)||'—'}</td><td>${n1(x.amount)}</td></tr>`).join('')}</tbody></table>`:''}
- <div class="sigs"><div>${PR.sig?`<img src="${PR.sig}" alt="">`:''}<b>${esc(PR.owner||'صاحب المنشأة')}</b><br><small>توقيع صاحب المنشأة</small></div><div><b>الزبون</b><br><small>الاستلام والتوقيع</small></div></div>
+ <div class="sigs"><div style="cursor:pointer" onclick="fpr()">${PR.sig?`<img src="${PR.sig}" alt="">`:''}<b>${esc(PR.owner||'صاحب المنشأة')}</b><br><small>توقيع صاحب المنشأة</small></div><div><b>الزبون</b><br><small>الاستلام والتوقيع</small></div></div>
  <div class="ft">شكراً لتعاملكم معنا${PR.phone?' · '+esc(PR.phone):''}</div></div>
- ${PR.sig?'':'<button class="btn2 noprint" style="width:100%;margin-top:12px" onclick="fpr()">✍️ أضف توقيعك وبيانات منشأتك</button>'}`}
+ <div class="grid noprint" style="margin-top:12px"><button class="btn2" onclick="fin()">🔢 رقم الفاتورة</button><button class="btn2" onclick="chLogo()">🖼 تغيير الشعار</button></div>
+ <button class="btn2 noprint" style="width:100%;margin-top:10px" onclick="fpr()">✏️ ${PR.sig||PR.name?'تعديل بيانات المنشأة والتوقيع':'إضافة بيانات المنشأة والتوقيع'}</button>`}
 let INK=false,DIRTY=false;
 function fpr(){INK=false;DIRTY=false;
- sh(`<h3>بيانات المنشأة والتوقيع</h3><label>اسم المنشأة</label><input id="p1" value="${esc(PR.name)}" placeholder="مصانعة في أعمال الكهرباء"><label>اسم صاحب المنشأة</label><input id="p2" value="${esc(PR.owner)}"><label>الهاتف</label><input id="p3" type="tel" value="${esc(PR.phone)}"><label>العنوان</label><input id="p4" value="${esc(PR.addr)}">
+ sh(`<h3>بيانات المنشأة والتوقيع</h3><label>شعار المنشأة</label><div class="row" style="margin:4px 0 12px"><img src="${PR.logo||'icons/icon-192.png'}" onerror="this.onerror=null;this.src=FB" style="width:56px;height:56px;border-radius:14px;object-fit:contain;border:1px solid var(--bd);background:#fff"><button class="btn2 sm" onclick="chLogo()">🖼 تغيير الشعار</button><button class="btn2 sm" onclick="rlogo()">↺ الافتراضي</button></div><label>اسم المنشأة</label><input id="p1" value="${esc(PR.name)}" placeholder="مصانعة في أعمال الكهرباء"><label>اسم صاحب المنشأة</label><input id="p2" value="${esc(PR.owner)}"><label>الهاتف</label><input id="p3" type="tel" value="${esc(PR.phone)}"><label>العنوان</label><input id="p4" value="${esc(PR.addr)}">
  <label>التوقيع (ارسم بإصبعك)</label><canvas id="sg" width="600" height="300"></canvas><div class="row" style="margin:8px 0 14px"><button class="btn2 sm" onclick="sgc()">مسح التوقيع</button></div>
  <div class="row"><button class="btn2" onclick="cl()">إلغاء</button><button onclick="spr()">حفظ</button></div>`);
  const c=$('#sg'),x=c.getContext('2d');x.lineWidth=5;x.lineCap=x.lineJoin='round';x.strokeStyle='#1b1f3b';let d=false;
@@ -220,7 +234,7 @@ function fpr(){INK=false;DIRTY=false;
  if(PR.sig){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=PR.sig}}
 function sgc(){const c=$('#sg');c.getContext('2d').clearRect(0,0,c.width,c.height);INK=false;DIRTY=true}
 function spr(){const sg=DIRTY?(INK?$('#sg').toDataURL('image/png'):''):PR.sig||'';
- PR={name:f('p1'),owner:f('p2'),phone:f('p3'),addr:f('p4'),sig:sg};try{localStorage.setItem('ew_profile',JSON.stringify(PR))}catch(e){toast('تعذّر الحفظ')}cl();toast('تم الحفظ ✔');render()}
+ PR={...PR,name:f('p1'),owner:f('p2'),phone:f('p3'),addr:f('p4'),sig:sg};svp();cl();toast('تم الحفظ ✔');render()}
 function go(p,id){V.p=p;if(id)V.cid=id;scrollTo(0,0);render()}
 function lst(){const q=($('#q')?.value||'').trim();
  $('#ls').innerHTML=D.customers.filter(c=>!q||(c.name+c.phone).includes(q)).map(c=>{const s=stats(c.id);
@@ -293,7 +307,7 @@ let AU=null;try{AU=JSON.parse(localStorage.getItem('ew_auth')||'null')}catch(e){
 async function hs(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ew|'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'ew|'+t)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}}
 function lg(){const reg=!AU,L=$('#login');
  L.innerHTML=`<div class="bl" style="width:260px;height:260px;background:#7c4dff;top:-70px;right:-60px"></div><div class="bl" style="width:220px;height:220px;background:#29b6f6;bottom:-60px;left:-50px;animation-delay:-4s"></div>
- <div class="lc" id="lc"><img src="icons/icon-192.png" alt=""><h2>مصانعة</h2><p>${reg?'مرحباً بك! أنشئ حسابك للبدء':'مصانعة في أعمال الكهرباء'}</p>
+ <div class="lc" id="lc"><img src="${PR.logo||'icons/icon-192.png'}" onerror="this.onerror=null;this.src=FB" alt=""><h2>مصانعة</h2><p>${reg?'مرحباً بك! أنشئ حسابك للبدء':'مصانعة في أعمال الكهرباء'}</p>
  ${reg?`<div class="lf"><span>🙂</span><input id="l0" placeholder="الاسم" autocomplete="name"></div>`:''}
  <div class="lf"><span>🪪</span><input id="l1" placeholder="رقم الهوية الشخصية" inputmode="numeric" autocomplete="username" value="${reg?'':esc(AU.id)}"></div>
  <div class="lf"><span>🔑</span><input id="l2" type="password" placeholder="رمز الدخول" autocomplete="${reg?'new-password':'current-password'}"><span class="ey" onclick="const i=$('#l2');i.type=i.type=='password'?'text':'password'">👁</span></div>
